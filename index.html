@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine, Cupcake?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fde6e6;
+            color: #8a1a1a;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(#ffb8b8 2px, transparent 2px),
+                radial-gradient(#ffb8b8 2px, transparent 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(138, 26, 26, 0.2);
+            overflow: hidden;
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+            border: 8px solid #ff6b6b;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 3.2rem);
+            color: #c2185b;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            color: #d81b60;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        
+        .heart-icon {
+            color: #ff4081;
+            font-size: clamp(3rem, 8vw, 4rem);
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .message {
+            background-color: #fff5f5;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: left;
+            border-left: 5px solid #ff4081;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            line-height: 1.6;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .message p {
+            margin-bottom: 15px;
+        }
+        
+        .apology {
+            background-color: #fff0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b6b;
+            font-style: italic;
+        }
+        
+        .question-section {
+            margin: 40px 0;
+        }
+        
+        .question {
+            font-size: clamp(1.8rem, 5vw, 2.2rem);
+            color: #c2185b;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 18px 45px;
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        button:hover, button:active {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        #yesBtn:hover, #yesBtn:active {
+            background-color: #388E3C;
+        }
+        
+        #noBtn:hover, #noBtn:active {
+            background-color: #d32f2f;
+        }
+        
+        .response-message {
+            display: none;
+            margin-top: 40px;
+            padding: 25px;
+            background-color: #e8f5e9;
+            border-radius: 15px;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: #2e7d32;
+            animation: fadeIn 1s;
+            border: 4px solid #4CAF50;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 107, 107, 0.7);
+            font-size: 24px;
+            animation: float 5s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .photo-frame {
+            margin: 30px auto;
+            width: min(250px, 70vw);
+            height: min(250px, 70vw);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 10px solid #ffcdd2;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            background-color: #fce4ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .kitty-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .kitty {
+            font-size: clamp(3rem, 15vw, 5rem);
+            position: absolute;
+        }
+        
+        .kitty-1 {
+            color: #ff6b6b;
+            transform: translateX(-20px) rotate(-10deg);
+            z-index: 1;
+        }
+        
+        .kitty-2 {
+            color: #c2185b;
+            transform: translateX(20px) rotate(10deg);
+            z-index: 2;
+        }
+        
+        .kitty-heart {
+            color: #ff4081;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            animation: kittyHeartbeat 1.2s infinite;
+        }
+        
+        @keyframes kittyHeartbeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.3); }
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            color: #888;
+            font-style: italic;
+        }
+        
+        footer {
+            margin-top: 20px;
+            color: #c2185b;
+            text-align: center;
+            font-size: clamp(0.8rem, 3vw, 0.9rem);
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #c2185b;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+        }
+        
+        .code-display-container {
+            max-width: 800px;
+            width: 100%;
+            background-color: #1a1a1a;
+            color: #f8f8f2;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: clamp(0.7rem, 2vw, 0.85rem);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            border: 3px solid #ff6b6b;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .code-header {
+            color: #ff6b6b;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff6b6b;
+        }
+        
+        .code-tag {
+            color: #ff79c6;
+        }
+        
+        .code-attr {
+            color: #50fa7b;
+        }
+        
+        .code-string {
+            color: #f1fa8c;
+        }
+        
+        .code-comment {
+            color: #6272a4;
+        }
+        
+        .code-keyword {
+            color: #ff79c6;
+        }
+        
+        .code-function {
+            color: #8be9fd;
+        }
+        
+        .code-operator {
+            color: #ff79c6;
+        }
+        
+        .code-number {
+            color: #bd93f9;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .message {
+                padding: 20px;
+            }
+            
+            .buttons {
+                gap: 15px;
+            }
+            
+            button {
+                padding: 15px 35px;
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            .code-display-container {
+                padding: 15px;
+                font-size: 0.65rem;
+            }
+        }
+        
+        @media (hover: none) and (pointer: coarse) {
+            button:active {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 20px rgba(0, 0, 0, 0.15);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>My Dearest Cupcake,</h1>
+            <h2>A Special Question for Valentine's Day</h2>
+            <div class="heart-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+        
+        <div class="photo-frame">
+            <div class="kitty-container">
+                <div class="kitty kitty-1">🐱</div>
+                <div class="kitty kitty-2">🐱</div>
+                <div class="kitty-heart">❤️</div>
+            </div>
+        </div>
+        
+        <div class="message">
+            <p>Every moment with you feels like a beautiful dream. Your smile brightens my day, your laughter is my favorite melody, and your love has filled my life with happiness I never knew was possible.</p>
+            
+            <div class="apology">
+                <p>Cupcake, baby I'm sorry for being lazy the first time and not putting in the effort the first time. You deserve so much more, and I hope this can make up for it. You mean everything to me.</p>
+            </div>
+            
+            <p>This Valentine's Day, I want to make it official and create even more beautiful memories together. I have just one very important question to ask you...</p>
+            
+            <div class="signature">With all my love,<br>Your sweetheart</div>
+        </div>
+        
+        <div class="question-section">
+            <div class="question">Will you be my Valentine?</div>
+            
+            <div class="buttons">
+                <button id="yesBtn">YES! <i class="fas fa-heart"></i></button>
+                <button id="noBtn">No</button>
+            </div>
+            
+            <div class="response-message" id="responseMessage">
+                I am soo happy you said yes my putchununu <i class="fas fa-heart"></i>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <p>Tap "YES!" to make it official. If you tap "No", the button will try to run away!</p>
+        </div>
+    </div>
+    
+    <div class="code-display-container">
+        <div class="code-header">The Code Behind This Valentine's Proposal 💝</div>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Will You Be My Valentine, Cupcake?&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fde6e6;
+            color: #8a1a1a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            border: 8px solid #ff6b6b;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #c2185b;
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .heart-icon {
+            color: #ff4081;
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .message {
+            background-color: #fff5f5;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: left;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .apology {
+            background-color: #fff0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .question {
+            font-size: 2.2rem;
+            color: #c2185b;
+            margin: 40px 0;
+            font-weight: 600;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 18px 45px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .response-message {
+            display: none;
+            margin-top: 40px;
+            padding: 25px;
+            background-color: #e8f5e9;
+            border-radius: 15px;
+            font-size: 2rem;
+            color: #2e7d32;
+            border: 4px solid #4CAF50;
+        }
+        
+        .photo-frame {
+            margin: 30px auto;
+            width: 250px;
+            height: 250px;
+            border-radius: 10px;
+            border: 10px solid #ffcdd2;
+            background-color: #fce4ec;
+            position: relative;
+        }
+        
+        .kitty {
+            font-size: 5rem;
+            position: absolute;
+        }
+        
+        .kitty-heart {
+            color: #ff4081;
+            font-size: 2.5rem;
+            animation: kittyHeartbeat 1.2s infinite;
+        }
+        
+        @keyframes kittyHeartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        footer {
+            color: #c2185b;
+            text-align: center;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;h1&gt;My Dearest Cupcake,&lt;/h1&gt;
+        &lt;div class="heart-icon"&gt;❤️&lt;/div&gt;
+        
+        &lt;div class="photo-frame"&gt;
+            &lt;div class="kitty" style="left: 30%;"&gt;🐱&lt;/div&gt;
+            &lt;div class="kitty" style="right: 30%;"&gt;🐱&lt;/div&gt;
+            &lt;div class="kitty-heart"&gt;❤️&lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="message"&gt;
+            &lt;p&gt;Every moment with you feels like a beautiful dream...&lt;/p&gt;
+            &lt;div class="apology"&gt;
+                &lt;p&gt;Cupcake, baby I'm sorry for being lazy the first time...&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;p&gt;This Valentine's Day, I want to make it official...&lt;/p&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="question"&gt;Will you be my Valentine?&lt;/div&gt;
+        
+        &lt;div class="buttons"&gt;
+            &lt;button id="yesBtn"&gt;YES! ❤️&lt;/button&gt;
+            &lt;button id="noBtn"&gt;No&lt;/button&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="response-message" id="responseMessage"&gt;
+            I am soo happy you said yes my putchununu ❤️
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;Made with love by Daddy for you Mommy&lt;/p&gt;
+    &lt;/footer&gt;
+    
+    &lt;script&gt;
+        document.getElementById('yesBtn').addEventListener('click', function() {
+            document.getElementById('responseMessage').style.display = 'block';
+            document.querySelector('.buttons').style.display = 'none';
+        });
+        
+        document.getElementById('noBtn').addEventListener('mouseover', function() {
+            const button = this;
+            const container = document.querySelector('.container');
+            const maxX = container.offsetWidth - button.offsetWidth - 20;
+            const maxY = container.offsetHeight - button.offsetHeight - 20;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            button.style.position = 'absolute';
+            button.style.left = randomX + 'px';
+            button.style.top = randomY + 'px';
+        });
+        
+        document.getElementById('noBtn').addEventListener('click', function() {
+            alert("Are you sure, Cupcake? Please give it another thought! ❤️");
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+    </div>
+    
+    <footer>
+        <p>Made with love by Daddy for you Mommy ❤️</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = 30;
+            
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    
+                    const duration = 3 + Math.random() * 7;
+                    const delay = Math.random() * 5;
+                    heart.style.animationDuration = `${duration}s`;
+                    heart.style.animationDelay = `${delay}s`;
+                    
+                    const size = 15 + Math.random() * 25;
+                    heart.style.fontSize = `${size}px`;
+                    
+                    heartsContainer.appendChild(heart);
+                }, i * 200);
+            }
+            
+            document.getElementById('yesBtn').addEventListener('click', function() {
+                const responseMessage = document.getElementById('responseMessage');
+                const buttons = document.querySelector('.buttons');
+                
+                responseMessage.innerHTML = `I am soo happy you said yes my putchununu <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>`;
+                
+                responseMessage.style.display = 'block';
+                buttons.style.display = 'none';
+                
+                createCelebrationHearts();
+                animateKitties();
+                playCelebrationSound();
+                vibratePhone();
+            });
+            
+            document.getElementById('noBtn').addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveNoButton(this);
+            });
+            
+            document.getElementById('noBtn').addEventListener('mouseover', function() {
+                moveNoButton(this);
+            });
+            
+            document.getElementById('noBtn').addEventListener('click', function() {
+                alert("Are you sure, Cupcake? Please give it another thought! ❤️");
+            });
+            
+            function moveNoButton(button) {
+                const container = document.querySelector('.container');
+                const containerRect = container.getBoundingClientRect();
+                
+                const maxX = containerRect.width - button.offsetWidth - 20;
+                const maxY = containerRect.height - button.offsetHeight - 20;
+                
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                button.style.position = 'absolute';
+                button.style.left = `${randomX}px`;
+                button.style.top = `${randomY}px`;
+            }
+            
+            function createCelebrationHearts() {
+                const celebrationCount = 50;
+                
+                for (let i = 0; i < celebrationCount; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('heart');
+                        heart.innerHTML = '<i class="fas fa-heart"></i>';
+                        
+                        heart.style.left = `${Math.random() * 100}vw`;
+                        
+                        const duration = 1 + Math.random() * 3;
+                        heart.style.animationDuration = `${duration}s`;
+                        
+                        const size = 20 + Math.random() * 30;
+                        heart.style.fontSize = `${size}px`;
+                        
+                        const colors = ['#ff4081', '#c2185b', '#e91e63', '#ff6b6b', '#ff5252'];
+                        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                        heart.style.color = randomColor;
+                        
+                        heartsContainer.appendChild(heart);
+                        
+                        setTimeout(() => {
+                            heart.remove();
+                        }, duration * 1000);
+                    }, i * 100);
+                }
+            }
+            
+            function animateKitties() {
+                const kitties = document.querySelectorAll('.kitty');
+                const kittyHeart = document.querySelector('.kitty-heart');
+                
+                kitties[0].style.transform = 'translateX(-10px) rotate(-5deg)';
+                kitties[1].style.transform = 'translateX(10px) rotate(5deg)';
+                
+                kittyHeart.style.fontSize = '3.5rem';
+                kittyHeart.style.animationDuration = '0.8s';
+                
+                setTimeout(() => {
+                    kitties.forEach(kitty => {
+                        kitty.style.transition = 'transform 0.5s ease';
+                    });
+                    
+                    const bounceInterval = setInterval(() => {
+                        kitties[0].style.transform = 'translateX(-10px) rotate(-5deg) translateY(-5px)';
+                        kitties[1].style.transform = 'translateX(10px) rotate(5deg) translateY(-5px)';
+                        
+                        setTimeout(() => {
+                            kitties[0].style.transform = 'translateX(-10px) rotate(-5deg) translateY(0px)';
+                            kitties[1].style.transform = 'translateX(10px) rotate(5deg) translateY(0px)';
+                        }, 300);
+                    }, 1500);
+                }, 500);
+            }
+            
+            function playCelebrationSound() {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 523.25;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 1);
+                    
+                    setTimeout(() => {
+                        const oscillator2 = audioContext.createOscillator();
+                        const gainNode2 = audioContext.createGain();
+                        
+                        oscillator2.connect(gainNode2);
+                        gainNode2.connect(audioContext.destination);
+                        
+                        oscillator2.frequency.value = 659.25;
+                        oscillator2.type = 'sine';
+                        
+                        gainNode2.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        gainNode2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                        
+                        oscillator2.start(audioContext.currentTime);
+                        oscillator2.stop(audioContext.currentTime + 1);
+                    }, 200);
+                    
+                    setTimeout(() => {
+                        const oscillator3 = audioContext.createOscillator();
+                        const gainNode3 = audioContext.createGain();
+                        
+                        oscillator3.connect(gainNode3);
+                        gainNode3.connect(audioContext.destination);
+                        
+                        oscillator3.frequency.value = 783.99;
+                        oscillator3.type = 'sine';
+                        
+                        gainNode3.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        gainNode3.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                        
+                        oscillator3.start(audioContext.currentTime);
+                        oscillator3.stop(audioContext.currentTime + 1);
+                    }, 400);
+                } catch (e) {
+                    console.log("Audio not supported");
+                }
+            }
+            
+            function vibratePhone() {
+                if (navigator.vibrate) {
+                    navigator.vibrate([100, 50, 100, 50, 200]);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
